@@ -22,8 +22,9 @@
  * @property {string} [nameEn] Nombre en inglés, si cambia.
  * @property {string} years
  * @property {string} [demo] URL de la demo pública.
- * @property {{ kind: 'code', href: string, label: Record<Lang, string> }[]} links
+ * @property {{ kind: 'code' | 'prototype', href: string, label: Record<Lang, string> }[]} links
  * @property {boolean} [backendPending] Muestra el aviso de backend aún privado.
+ * @property {{ src: string, width: number, height: number, alt: Record<Lang, string> }[]} [screenshots]
  * @property {string[]} stack
  * @property {ProjectCopy} es
  * @property {ProjectCopy} en
@@ -78,8 +79,7 @@ export const CONTENT = {
     ],
     projects: {
       heading: 'Proyectos',
-      intro:
-        'Tres sistemas donde escribí buena parte del código. En cada uno separo lo que hice yo de lo que hizo el equipo.',
+      intro: 'Tres proyectos de desarrollo y un prototipo en Figma. En cada caso explico el problema y mi aporte.',
       problem: 'El problema',
       mine: 'Lo que hice',
       evidence: 'Evidencia',
@@ -158,7 +158,7 @@ export const CONTENT = {
     ],
     projects: {
       heading: 'Projects',
-      intro: 'Three systems where I wrote a large share of the code. For each one I separate my work from the team’s.',
+      intro: 'Three software projects and a Figma prototype. Each case explains the problem and my contribution.',
       problem: 'The problem',
       mine: 'What I did',
       evidence: 'Evidence',
@@ -329,6 +329,65 @@ export const PROJECTS = [
         ['bot', '[ID 1] enviar el informe (2025-12-08)'],
       ],
       chatNote: 'The bot speaks Spanish.',
+    },
+  },
+  {
+    id: 'paso-sereno',
+    name: 'Paso Sereno',
+    years: '2026',
+    links: [
+      {
+        kind: 'prototype',
+        href: 'https://www.figma.com/proto/t2x54HBZG9rPUPcYSghA9L/Paso-Sereno?node-id=162-1790&starting-point-node-id=162%3A1790&scaling=scale-down',
+        label: { es: 'Figma · Escritorio', en: 'Figma · Desktop' },
+      },
+      {
+        kind: 'prototype',
+        href: 'https://www.figma.com/proto/t2x54HBZG9rPUPcYSghA9L/Paso-Sereno?node-id=162-1864&starting-point-node-id=162%3A1864&scaling=scale-down',
+        label: { es: 'Figma · Móvil', en: 'Figma · Mobile' },
+      },
+    ],
+    screenshots: [
+      {
+        src: '/paso-sereno/escritorio.webp',
+        width: 1152,
+        height: 720,
+        alt: {
+          es: 'Portada de escritorio con la próxima salida en Barranco y los botones para reservar o ver caminatas.',
+          en: 'Desktop homepage with the next Barranco walk and buttons to reserve a spot or browse walks.',
+        },
+      },
+      {
+        src: '/paso-sereno/movil.webp',
+        width: 390,
+        height: 844,
+        alt: {
+          es: 'Portada móvil con el menú compacto y las dos acciones apiladas bajo la foto del grupo.',
+          en: 'Mobile homepage with a compact menu and two actions stacked below the group photo.',
+        },
+      },
+    ],
+    stack: ['Figma', 'Auto Layout', 'UX/UI'],
+    es: {
+      kind: 'Prototipo interactivo de caminatas nocturnas en Lima',
+      role: 'Diseño UX/UI y prototipado',
+      problem:
+        'Antes de reservar una caminata nocturna, ¿cómo sabes si puedes seguir el ritmo y quién te acompañará durante el recorrido?',
+      mine: [
+        'Reuní horario, distancia, ritmo, duración y cupos en cada tarjeta para comparar las tres rutas. También expliqué qué hacen los guías de apertura y cierre.',
+        'Conecté las tarjetas con el formulario. Si eliges Miraflores, puedes abrir el selector y cancelar sin perder esa ruta.',
+        'Diseñé las versiones de escritorio y móvil en modo claro y oscuro. La reserva usa datos de ejemplo y termina en una confirmación simulada.',
+      ],
+    },
+    en: {
+      kind: 'Interactive prototype for group night walks in Lima',
+      role: 'UX/UI design and prototyping',
+      problem: 'Before signing up for a night walk, how can you tell if the pace suits you and who will walk with you?',
+      mine: [
+        'I grouped start time, distance, pace, duration and availability on each route card so people can compare three walks. I also explained the roles of the front and rear guides.',
+        'I connected the cards to the booking form. If you choose Miraflores, you can open the route picker and cancel without losing your selection.',
+        'I designed desktop and mobile layouts in light and dark modes. The Spanish prototype uses sample data and simulates a booking confirmation.',
+      ],
     },
   },
 ]

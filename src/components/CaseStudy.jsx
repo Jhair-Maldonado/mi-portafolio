@@ -39,7 +39,8 @@ export default function CaseStudy({ project }) {
           )}
           {project.links.map((link) => (
             <a key={link.href} className="btn btn--line btn--small" href={link.href} target="_blank" rel="noreferrer">
-              {t.projects.code}: {link.label[lang]}
+              {link.kind === 'code' && `${t.projects.code}: `}
+              {link.label[lang]}
             </a>
           ))}
           {project.backendPending && <p className="case-pending">{t.projects.codeSoon}</p>}
@@ -69,6 +70,16 @@ export default function CaseStudy({ project }) {
               ))}
             </dl>
           </>
+        )}
+
+        {project.screenshots && (
+          <div className="case-screenshots">
+            {project.screenshots.map((shot) => (
+              <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer">
+                <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt[lang]} loading="lazy" />
+              </a>
+            ))}
+          </div>
         )}
 
         {copy.chat && <ChatSample lines={copy.chat} note={copy.chatNote} />}

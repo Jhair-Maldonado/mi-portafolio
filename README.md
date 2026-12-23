@@ -8,6 +8,7 @@ Sitio personal para presentar mi trabajo en desarrollo backend con Java y Spring
 
 - **Portada:** un modelo 3D de puertos y adaptadores. El dominio está al centro y hay seis adaptadores (API REST, PostgreSQL, JWT, Gemini, JUnit y GitHub Actions). Al elegir uno, se explica en qué proyecto lo usé.
 - **Proyectos:** casos de estudio de CORAULA, SIVI y un chatbot con Gemini. Cada uno separa mi aporte del trabajo del equipo.
+- **[Paso Sereno](docs/paso-sereno/README.md)** presenta el diseño de una reserva de caminatas nocturnas en Lima, con capturas y prototipos de Figma para escritorio y móvil.
 - **Trayectoria, conocimientos y contacto,** con el CV descargable.
 
 ## Tecnologías
